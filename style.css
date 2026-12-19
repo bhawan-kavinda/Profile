@@ -141,17 +141,47 @@ body {
 
 /* ---------- SOCIAL LINKS (one row of round logo buttons) ---------- */
 .socials {
+  --gap: 14px;
+  margin-bottom: 48px;
+  padding: 6px 0;                 /* room for the hover lift */
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.socials-track {
   display: flex;
   flex-wrap: nowrap;
-  justify-content: center;
-  gap: clamp(8px, 2.4vw, 16px);
-  margin-bottom: 48px;
+  width: max-content;
+  margin: 0 auto;                 /* centred until the script turns the loop on */
+}
+
+/* Slow endless loop (script.js adds .is-marquee, clones the icons and sets --set / --dur) */
+.socials-track.is-marquee {
+  margin: 0;
+  animation: socials-scroll var(--dur, 24s) linear infinite;
+  will-change: transform;
+}
+
+.socials:hover .socials-track.is-marquee,
+.socials:focus-within .socials-track.is-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes socials-scroll {
+  to { transform: translate3d(calc(var(--set) * -1), 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socials-track.is-marquee { animation: none; margin: 0 auto; }
+  .socials-track [data-clone] { display: none; }
 }
 
 .social {
-  flex: 0 1 52px;
-  aspect-ratio: 1 / 1;
-  min-width: 0;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  margin-right: var(--gap);
   border-radius: 50%;
   display: flex;
   align-items: center;

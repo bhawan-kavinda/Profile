@@ -200,3 +200,48 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   measure();
 })();
+
+// Social icons: slow endless horizontal loop.
+(function () {
+  var SPEED = 26;   // px per second (smaller = slower)
+  var box = document.querySelector(".socials");
+  var track = document.getElementById("socialsTrack");
+  if (!box || !track) return;
+
+  var originals = Array.prototype.slice.call(track.children);
+  var clones = [];
+
+  function build() {
+    clones.forEach(function (c) { c.remove(); });
+    clones = [];
+    track.classList.remove("is-marquee");
+
+    // width of one full set of icons, including the gap after the last one
+    var first = originals[0].getBoundingClientRect().left;
+    var last = originals[originals.length - 1].getBoundingClientRect();
+    var gap = parseFloat(getComputedStyle(originals[0]).marginRight) || 0;
+    var setW = last.right + gap - first;
+    if (!(setW > 0)) return;
+
+    // enough copies to always fill the box, plus one extra so the loop never shows a gap
+    var copies = Math.ceil(box.clientWidth / setW) + 1;
+    for (var c = 0; c < copies; c++) {
+      originals.forEach(function (el) {
+        var cl = el.cloneNode(true);
+        cl.setAttribute("aria-hidden", "true");
+        cl.setAttribute("tabindex", "-1");
+        cl.setAttribute("data-clone", "");
+        track.appendChild(cl);
+        clones.push(cl);
+      });
+    }
+
+    track.style.setProperty("--set", setW + "px");
+    track.style.setProperty("--dur", (setW / SPEED) + "s");
+    track.classList.add("is-marquee");
+  }
+
+  window.addEventListener("resize", build);
+  window.addEventListener("load", build);
+  build();
+})();
