@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;   /* page is already dark: stops browsers' forced dark mode from flipping the dark logos */
   --bg: #0b0e14;
   --card: #131823;
   --card-hover: #1a2130;
@@ -155,25 +156,24 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
   border: 2px solid var(--rim);
   text-decoration: none;
   transition: transform 0.15s ease, filter 0.15s ease, border-color 0.15s ease;
 }
 
-.social svg { width: 48%; height: 48%; display: block; }
+.social img { width: 100%; height: 100%; display: block; border-radius: 50%; }
 
 .social:hover {
   transform: translateY(-3px);
   filter: brightness(1.15);
 }
 
-[data-brand="github"]   { background: #24292f; --rim: #0d1013; }
-[data-brand="medium"]   { background: #1a1a1a; --rim: #000000; }
-[data-brand="x"]        { background: #0f1419; --rim: #000000; }
+[data-brand="github"]   { background: #181717; --rim: #0a0909; }
+[data-brand="medium"]   { background: #000000; --rim: #000000; }
+[data-brand="x"]        { background: #000000; --rim: #000000; }
 [data-brand="reddit"]   { background: #ff4500; --rim: #a62d00; }
-[data-brand="chess"]    { background: #769656; --rim: #455a33; }
-[data-brand="telegram"] { background: #229ed9; --rim: #12618a; }
+[data-brand="chess"]    { background: #81b64c; --rim: #4d6b2b; }
+[data-brand="telegram"] { background: #26a5e4; --rim: #146590; }
 
 /* ---------- FEED SECTIONS ---------- */
 .section {
@@ -361,7 +361,7 @@ footer a { color: var(--accent); text-decoration: none; }
   transform-origin: left center;
 }
 
-.sec-logo svg { width: 52%; height: 52%; display: block; }
+.sec-logo img { width: 100%; height: 100%; display: block; border-radius: 50%; }
 
 .sec-title-text { display: block; will-change: transform; }
 
