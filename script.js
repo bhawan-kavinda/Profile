@@ -5,10 +5,12 @@
 //
 // Section logos: every section title has a round logo. Position of the title in
 // the viewport is measured as 0% (bottom edge) -> 100% (top edge):
-//   GROW_START .. GROW_END   logo grows from LOGO_SIZE to the avatar size
+//   GROW_START (30%) .. GROW_END   logo grows from LOGO_SIZE to the avatar size
 //   GROW_END   .. MERGE_END  logo flies to the top-left and tucks in behind the avatar
 // Merged logos stay stacked behind the avatar; each one leaves a small sliver visible
 // and the avatar (and the name/username) shift right by that sliver.
+// Stack order: the first merged logo sits right under the avatar, every later one
+// tucks under all the earlier ones (so the newest is the deepest / leftmost).
 
 (function () {
   var BASE_SIZE = 110;     // avatar size in px (must match CSS)
@@ -18,7 +20,7 @@
   var TEXT_GAP = 14;       // space between avatar and text in px
 
   var LOGO_SIZE = 28;      // section logo size in px (must match CSS)
-  var GROW_START = 0.5;    // title at 50% of viewport height -> logo starts growing
+  var GROW_START = 0.3;    // title at 30% of viewport height -> logo starts growing
   var GROW_END = 0.9;      // 90% -> logo equals avatar size, starts merging
   var MERGE_END = 1.0;     // 100% (top edge) -> fully tucked behind the avatar
   var SLIVER = 11;         // px of each merged logo that stays visible (~3 mm)
@@ -48,7 +50,7 @@
     fly.classList.add("fly");
     fly.style.width = finalSize + "px";
     fly.style.height = finalSize + "px";
-    fly.style.zIndex = String(22 + secs.length);
+    fly.style.zIndex = String(21 + (list.length - secs.length));
     document.body.appendChild(fly);
     var link = list[i].parentNode.querySelector(".section-link");
     secs.push({ logo: logo, text: text, link: link, fly: fly, left: 0, cy: 0 });
@@ -144,18 +146,18 @@
 
     var stack = SLIVER * merged * p;   // how far the avatar is pushed right
 
-    var before = 0;
-    for (var k = 0; k < secs.length; k++) {
+    var after = 0;   // merge amount of the logos that come after this one (they sit further left)
+    for (var k = secs.length - 1; k >= 0; k--) {
       if (q[k] > 0) {
         var S2 = secs[k];
         var sx = S2.left;
         var sTop = S2.cy - sy - finalSize / 2;
-        var ex = m.innerLeft + SLIVER * before;
+        var ex = m.innerLeft + SLIVER * after;
         var eTop = BAR_HEIGHT / 2 - finalSize / 2;
         S2.fly.style.transform =
           "translate3d(" + lerp(sx, ex, q[k]) + "px, " + lerp(sTop, eTop, q[k]) + "px, 0)";
       }
-      before += q[k];
+      after += q[k];
     }
 
     // ----- Avatar -----

@@ -156,7 +156,7 @@ body {
   align-items: center;
   justify-content: center;
   color: #fff;
-  border: 1px solid var(--border);
+  border: 2px solid var(--rim);
   text-decoration: none;
   transition: transform 0.15s ease, filter 0.15s ease, border-color 0.15s ease;
 }
@@ -166,15 +166,14 @@ body {
 .social:hover {
   transform: translateY(-3px);
   filter: brightness(1.15);
-  border-color: rgba(255, 255, 255, 0.35);
 }
 
-[data-brand="github"] { background: #24292f; }
-[data-brand="medium"] { background: #1a1a1a; }
-[data-brand="x"] { background: #0f1419; }
-[data-brand="reddit"] { background: #ff4500; }
-[data-brand="chess"] { background: #769656; }
-[data-brand="telegram"] { background: #229ed9; }
+[data-brand="github"]   { background: #24292f; --rim: #0d1013; }
+[data-brand="medium"]   { background: #1a1a1a; --rim: #000000; }
+[data-brand="x"]        { background: #0f1419; --rim: #000000; }
+[data-brand="reddit"]   { background: #ff4500; --rim: #a62d00; }
+[data-brand="chess"]    { background: #769656; --rim: #455a33; }
+[data-brand="telegram"] { background: #229ed9; --rim: #12618a; }
 
 /* ---------- FEED SECTIONS ---------- */
 .section {
@@ -358,7 +357,7 @@ footer a { color: var(--accent); text-decoration: none; }
   align-items: center;
   justify-content: center;
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 2px solid var(--rim);
   transform-origin: left center;
 }
 
