@@ -169,16 +169,12 @@ body {
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-.social.github { background: #24292f; }
-.social.medium { background: #1a1a1a; }
-.social.x { background: #0f1419; }
-.social.reddit { background: #ff4500; }
-.social.chess { background: #769656; }
-.social.telegram { background: #229ed9; }
-
-/* Reddit face details cut out in the button colour */
-.social.reddit .cut { fill: #ff4500; }
-.social.reddit .cut-stroke { stroke: #ff4500; }
+[data-brand="github"] { background: #24292f; }
+[data-brand="medium"] { background: #1a1a1a; }
+[data-brand="x"] { background: #0f1419; }
+[data-brand="reddit"] { background: #ff4500; }
+[data-brand="chess"] { background: #769656; }
+[data-brand="telegram"] { background: #229ed9; }
 
 /* ---------- FEED SECTIONS ---------- */
 .section {
@@ -200,12 +196,6 @@ body {
   gap: 10px;
   font-size: 1.15rem;
   font-weight: 700;
-}
-
-.section-title .dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
 }
 
 .section-link {
@@ -355,3 +345,37 @@ footer a { color: var(--accent); text-decoration: none; }
   margin: 0;
   width: max-content;
 }
+
+/* ---------- SECTION LOGOS (grow, then merge behind the avatar) ---------- */
+.sec-logo {
+  position: relative;
+  z-index: 22;                 /* above the top bar (20), below the avatar (30) */
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transform-origin: left center;
+}
+
+.sec-logo svg { width: 52%; height: 52%; display: block; }
+
+.sec-title-text { display: block; will-change: transform; }
+
+/* Fixed copy that flies into the top bar and stacks behind the avatar */
+.sec-logo.fly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform-origin: center center;
+  visibility: hidden;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* Lets the last section's title travel all the way up the screen */
+.section:last-of-type { min-height: 85vh; }
