@@ -11,16 +11,21 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="topbar" id="topbar">
+    <div class="topbar-inner"></div>
+  </div>
   <main class="container">
 
     <!-- ========== PROFILE HEADER ========== -->
     <header class="profile">
-      <div class="avatar-wrap">
-        <img class="avatar" src="asset/pic.png" alt="B. Kavinda" />
-        <span class="status-dot" title="Available"></span>
+      <div class="avatar-wrap" id="avatarSlot">
+        <div class="avatar-fixed" id="avatar">
+          <img class="avatar" src="asset/pic.png" alt="B. Kavinda" />
+          <span class="status-dot" title="Available"></span>
+        </div>
       </div>
-      <h1>B. Kavinda</h1>
-      <div class="handle">@yourusername</div>
+      <h1 id="profileName">B. Kavinda</h1>
+      <div class="handle" id="profileHandle">@bkavinda</div>
       <p class="bio">
         Developer, writer & chess enthusiast. Building open-source tools,
         writing about systems, and playing way too much chess.

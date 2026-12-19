@@ -33,15 +33,57 @@ body {
   position: relative;
 }
 
+/* Placeholder that keeps the avatar's original space in the layout */
 .avatar-wrap {
   position: relative;
   display: inline-block;
+  width: 110px;
+  height: 110px;
   margin-bottom: 16px;
 }
 
-.avatar {
+/* Fixed layer moved and scaled by script.js while scrolling */
+.avatar-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 110px;
   height: 110px;
+  z-index: 30;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ---------- TOP BAR (shown after scroll) ---------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 96px;
+  z-index: 20;
+  background: rgba(11, 14, 20, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.topbar-inner {
+  width: calc(100% - 32px);
+  max-width: 860px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+
+.avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--border);
@@ -61,12 +103,27 @@ body {
 }
 
 .profile h1 {
+  position: relative;
+  z-index: 30;
+  width: fit-content;
+  margin: 0 auto;
+  white-space: nowrap;
+  transform-origin: center center;
+  will-change: transform;
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.03em;
 }
 
 .handle {
+  position: relative;
+  z-index: 30;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  white-space: nowrap;
+  transform-origin: center center;
+  will-change: transform;
   color: var(--accent);
   font-size: 1rem;
   margin-top: 4px;
