@@ -138,84 +138,47 @@ body {
   margin: 14px auto 0;
 }
 
-.badges {
+/* ---------- SOCIAL LINKS (one row of round logo buttons) ---------- */
+.socials {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.badge {
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-/* ---------- QUICK LINKS ---------- */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: clamp(8px, 2.4vw, 16px);
   margin-bottom: 48px;
 }
 
-@media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px;
-  text-decoration: none;
-  color: inherit;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-}
-
-.card:hover {
-  background: var(--card-hover);
-  border-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-2px);
-}
-
-.icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+.social {
+  flex: 0 1 52px;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 0.9rem;
-  flex-shrink: 0;
   color: #fff;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease, border-color 0.15s ease;
 }
 
-.info { min-width: 0; }
-.platform { font-weight: 600; font-size: 0.92rem; }
-.meta {
-  color: var(--muted);
-  font-size: 0.78rem;
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.social svg { width: 48%; height: 48%; display: block; }
+
+.social:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
-.github { background: #24292f; }
-.medium { background: #1a1a1a; border: 1px solid #333; }
-.x { background: #0f1419; border: 1px solid #333; }
-.reddit { background: #ff4500; }
-.chess { background: #769656; }
-.telegram { background: #229ed9; }
+.social.github { background: #24292f; }
+.social.medium { background: #1a1a1a; }
+.social.x { background: #0f1419; }
+.social.reddit { background: #ff4500; }
+.social.chess { background: #769656; }
+.social.telegram { background: #229ed9; }
+
+/* Reddit face details cut out in the button colour */
+.social.reddit .cut { fill: #ff4500; }
+.social.reddit .cut-stroke { stroke: #ff4500; }
 
 /* ---------- FEED SECTIONS ---------- */
 .section {
