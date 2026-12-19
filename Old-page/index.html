@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bhawan Kavinda - Explore my portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>EXPLORE BHAWAN'S PORTFOLIO</h1>
+<button id="menu-btn" type="button" aria-label="Open menu: play or quick view">MENU</button>
+<div id="w"><canvas id="c" width="320" height="240"></canvas>
+<div id="bn" hidden></div><div id="hud"><span id="hudhp"></span><span id="hudtm"></span></div><div id="go" hidden><b>GAME OVER</b><span id="got"></span><span>Press A to retry</span></div><div id="dlg" hidden><b id="nm"></b><span id="tx"></span><i><img src="svg/dialog-arrow.svg" width="10" height="10" alt=""></i></div></div>
+<div id="pad">
+<div id="dp">
+<span></span><button data-k="up" aria-label="Up"><img src="svg/arrow.svg" alt=""></button><span></span>
+<button data-k="left" aria-label="Left"><img style="transform:rotate(-90deg)" src="svg/arrow.svg" alt=""></button><span></span><button data-k="right" aria-label="Right"><img style="transform:rotate(90deg)" src="svg/arrow.svg" alt=""></button>
+<span></span><button data-k="down" aria-label="Down"><img style="transform:rotate(180deg)" src="svg/arrow.svg" alt=""></button><span></span>
+</div>
+<button id="au">AUTO</button>
+<button id="a">A</button>
+</div>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-title">
+<div class="sh-card" tabindex="-1">
+<header class="sh-head"><canvas id="sh-av" width="24" height="24"></canvas>
+<div class="sh-ttl"><div id="sh-title" class="sh-t"></div><p id="sh-sub"></p></div>
+<button id="sh-x" class="sh-x" type="button" aria-label="Close"><img src="svg/close.svg" alt=""></button></header>
+<div id="sh-body" class="sh-body"></div>
+</div>
+</div>
+<div id="howto" hidden role="dialog" aria-modal="true" aria-labelledby="hw-t">
+<div class="st-card">
+<h2 id="hw-t">How to play</h2>
+<ul class="hw">
+<li><b>D-pad / Arrows / WASD</b><span>Move</span></li>
+<li><b>A button / Space</b><span>Talk, open the book</span></li>
+<li><b>AUTO button</b><span>Go to the next place</span></li>
+</ul>
+<button id="hw-ok" type="button">GOT IT</button>
+</div>
+</div>
+<div id="start" role="dialog" aria-modal="true" aria-labelledby="st-t">
+<div class="st-card">
+<canvas id="st-av" width="24" height="24" aria-hidden="true"></canvas>
+<h2 id="st-t">Bhawan Kavinda</h2>
+<p class="st-intro" id="st-intro">Developer &middot; Sri Lanka</p>
+<p class="st-ask">Want to play the game, or just see the details quickly?</p>
+<button id="st-play" type="button">&#9654; PLAY THE GAME</button>
+<a id="st-quick" href="quick.html">No time to play? Quick view &rarr;</a>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
