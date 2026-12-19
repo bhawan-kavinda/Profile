@@ -15,6 +15,7 @@
   var handleEl = document.getElementById("profileHandle");
   var topbar = document.getElementById("topbar");
   var topbarInner = topbar.querySelector(".topbar-inner");
+  var spacer = document.getElementById("textSpacer");
   var dot = avatar.querySelector(".status-dot");
 
   var finalSize = BASE_SIZE * KEEP;
@@ -31,6 +32,10 @@
 
   // Measure once (and on resize / font load) instead of on every scroll frame.
   function measure() {
+    // Put name/handle back in flow so their natural position can be measured.
+    spacer.style.height = "0px";
+    nameEl.classList.remove("fixed");
+    handleEl.classList.remove("fixed");
     nameEl.style.transform = "none";
     handleEl.style.transform = "none";
     var sy = window.scrollY;
@@ -44,6 +49,10 @@
       nLeft: n.left, nTop: n.top + sy, nW: n.width, nH: n.height,
       hLeft: h.left, hTop: h.top + sy, hW: h.width, hH: h.height
     };
+    // Spacer keeps the layout space; name/handle become fixed layers.
+    spacer.style.height = ((m.hTop + m.hH) - m.nTop) + "px";
+    nameEl.classList.add("fixed");
+    handleEl.classList.add("fixed");
     update();
   }
 
@@ -74,15 +83,15 @@
     var nSy = m.nTop - sy;
     var nEx = textLeft;
     var nEy = stackTop;
-    var nx = lerp(nSx, nEx, p) - nSx;
-    var ny = lerp(nSy, nEy, p) - nSy;
+    var nx = lerp(nSx, nEx, p);
+    var ny = lerp(nSy, nEy, p);
 
     var hSx = m.hLeft;
     var hSy = m.hTop - sy;
     var hEx = textLeft;
     var hEy = stackTop + (m.hTop - m.nTop);
-    var hx = lerp(hSx, hEx, p) - hSx;
-    var hy = lerp(hSy, hEy, p) - hSy;
+    var hx = lerp(hSx, hEx, p);
+    var hy = lerp(hSy, hEy, p);
 
     nameEl.style.transform = "translate3d(" + nx + "px, " + ny + "px, 0)";
     handleEl.style.transform = "translate3d(" + hx + "px, " + hy + "px, 0)";

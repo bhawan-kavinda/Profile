@@ -382,3 +382,13 @@ footer {
 }
 
 footer a { color: var(--accent); text-decoration: none; }
+
+/* Name + username live in fixed layers (like the avatar) so they never lag behind scrolling */
+#profileName.fixed,
+#profileHandle.fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin: 0;
+  width: max-content;
+}
